@@ -98,6 +98,13 @@ After installing, the five tools become available to the AI agent alongside buil
 
 Returns a JSON array of `symbol`, `doc_section`, and `endpoint` items.
 
+Whitespace-separated identifier lists are accepted for compatibility with
+grep-like agent calls. For example, `session.agent session.model session.cost`
+is normalized to `session.agent|session.model|session.cost`. Explicit OR
+queries and endpoint queries such as `GET /v1/orders` are left unchanged.
+Inputs containing punctuation that is not valid in identifiers, such as a
+natural-language question ending in `?`, are also left unchanged.
+
 ### `map({ path? })`
 
 ```
